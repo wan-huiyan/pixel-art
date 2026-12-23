@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 290" font-family="monospace">
+  <defs>
+    <marker id="ar" markerWidth="5" markerHeight="4" refX="4" refY="2" orient="auto">
+      <polygon points="0 0, 5 2, 0 4" fill="#4A9EDA"/>
+    </marker>
+  </defs>
+  <style>
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .anim  { opacity: 0; }
+    .s1    { animation: fadeIn 0.4s ease-out 0.3s forwards; }
+    .a1    { animation: fadeIn 0.4s ease-out 0.9s forwards; }
+    .s2    { animation: fadeIn 0.4s ease-out 1.2s forwards; }
+    .a2    { animation: fadeIn 0.4s ease-out 1.8s forwards; }
+    .s3    { animation: fadeIn 0.4s ease-out 2.1s forwards; }
+    .a3    { animation: fadeIn 0.4s ease-out 2.7s forwards; }
+    .s4    { animation: fadeIn 0.4s ease-out 3.0s forwards; }
+    .a4    { animation: fadeIn 0.4s ease-out 3.6s forwards; }
+    .s5    { animation: fadeIn 0.4s ease-out 3.9s forwards; }
+    .spark { animation: fadeIn 0.4s ease-out 4.4s forwards; }
+  </style>
+  <rect width="920" height="290" fill="#fafbfc" rx="14"/>
+  <text x="460" y="36" font-size="20" font-weight="bold" fill="#222" text-anchor="middle">pixel art that moves in your README</text>
+  <text x="460" y="58" font-size="13" fill="#777" text-anchor="middle">an SVG drawing, turned into a GIF</text>
+  <g class="anim s1">
+    <g transform="translate(62,128)" shape-rendering="crispEdges">
+      <rect x="14" y="0" width="28" height="7" fill="#2C2C2C"/>
+      <rect x="7" y="7" width="42" height="7" fill="#2C2C2C"/>
+      <rect x="7" y="14" width="42" height="7" fill="#FFDAB9"/>
+      <rect x="7" y="21" width="7" height="7" fill="#FFDAB9"/>
+      <rect x="14" y="21" width="7" height="7" fill="#333333"/>
+      <rect x="21" y="21" width="14" height="7" fill="#FFDAB9"/>
+      <rect x="35" y="21" width="7" height="7" fill="#333333"/>
+      <rect x="42" y="21" width="7" height="7" fill="#FFDAB9"/>
+      <rect x="7" y="28" width="14" height="7" fill="#FFDAB9"/>
+      <rect x="21" y="28" width="14" height="7" fill="#D4956A"/>
+      <rect x="35" y="28" width="14" height="7" fill="#FFDAB9"/>
+      <rect x="0" y="35" width="7" height="7" fill="#FFDAB9"/>
+      <rect x="7" y="35" width="42" height="7" fill="#4A9EDA"/>
+      <rect x="49" y="35" width="7" height="7" fill="#FFDAB9"/>
+      <rect x="7" y="42" width="42" height="7" fill="#4A9EDA"/>
+      <rect x="7" y="49" width="14" height="7" fill="#444444"/>
+      <rect x="35" y="49" width="14" height="7" fill="#444444"/>
+    </g>
+    <text x="90" y="208" font-size="14" font-weight="bold" fill="#333" text-anchor="middle">you</text><text x="90" y="227" font-size="12" fill="#777" text-anchor="middle">say what to draw</text>
+    <rect x="20" y="78" width="140" height="28" rx="8" fill="#e8f4fd" stroke="#4A9EDA" stroke-width="1.5"/><polygon points="83,105 90,116 97,105" fill="#e8f4fd" stroke="#4A9EDA" stroke-width="1.5"/><rect x="84" y="103" width="12" height="3" fill="#e8f4fd"/><text x="90" y="97" font-size="13" fill="#333" text-anchor="middle">draw my banner</text>
+  </g>
+  <g class="anim a1">
+    <line x1="142" y1="156" x2="223" y2="156" stroke="#4A9EDA" stroke-width="3" marker-end="url(#ar)"/>
+  </g>
+  <g class="anim s2">
+    <g transform="translate(247,128)" shape-rendering="crispEdges">
+      <rect x="14" y="0" width="28" height="7" fill="#D97757"/>
+      <rect x="7" y="7" width="42" height="7" fill="#D97757"/>
+      <rect x="7" y="14" width="42" height="7" fill="#FFDAB9"/>
+      <rect x="7" y="21" width="7" height="7" fill="#FFDAB9"/>
+      <rect x="14" y="21" width="7" height="7" fill="#333333"/>
+      <rect x="21" y="21" width="14" height="7" fill="#FFDAB9"/>
+      <rect x="35" y="21" width="7" height="7" fill="#333333"/>
+      <rect x="42" y="21" width="7" height="7" fill="#FFDAB9"/>
+      <rect x="7" y="28" width="14" height="7" fill="#FFDAB9"/>
+      <rect x="21" y="28" width="14" height="7" fill="#C0392B"/>
+      <rect x="35" y="28" width="14" height="7" fill="#FFDAB9"/>
+      <rect x="0" y="35" width="7" height="7" fill="#FFDAB9"/>
+      <rect x="7" y="35" width="42" height="7" fill="#D97757"/>
+      <rect x="49" y="35" width="7" height="7" fill="#FFDAB9"/>
+      <rect x="7" y="42" width="42" height="7" fill="#D97757"/>
+      <rect x="7" y="49" width="14" height="7" fill="#444444"/>
+      <rect x="35" y="49" width="14" height="7" fill="#444444"/>
+    </g>
+    <text x="275" y="208" font-size="14" font-weight="bold" fill="#333" text-anchor="middle">Claude</text><text x="275" y="227" font-size="12" fill="#777" text-anchor="middle">places the squares</text>
+    <rect x="210" y="78" width="130" height="28" rx="8" fill="#fdf2e8" stroke="#da8a4a" stroke-width="1.5"/><polygon points="268,105 275,116 282,105" fill="#fdf2e8" stroke="#da8a4a" stroke-width="1.5"/><rect x="269" y="103" width="12" height="3" fill="#fdf2e8"/><text x="275" y="97" font-size="13" fill="#333" text-anchor="middle">7px at a time</text>
+  </g>
+  <g class="anim a2">
+    <line x1="327" y1="156" x2="408" y2="156" stroke="#4A9EDA" stroke-width="3" marker-end="url(#ar)"/>
+  </g>
+  <g class="anim s3">
+    <g transform="translate(432,128)" shape-rendering="crispEdges">
+      <rect x="0" y="0" width="42" height="7" fill="#dbe4ee"/>
+      <rect x="0" y="7" width="49" height="7" fill="#dbe4ee"/>
+      <rect x="0" y="14" width="56" height="7" fill="#dbe4ee"/>
+      <rect x="0" y="21" width="7" height="7" fill="#dbe4ee"/>
+      <rect x="7" y="21" width="14" height="7" fill="#4A9EDA"/>
+      <rect x="21" y="21" width="7" height="7" fill="#dbe4ee"/>
+      <rect x="28" y="21" width="14" height="7" fill="#74AA63"/>
+      <rect x="42" y="21" width="14" height="7" fill="#dbe4ee"/>
+      <rect x="0" y="28" width="7" height="7" fill="#dbe4ee"/>
+      <rect x="7" y="28" width="14" height="7" fill="#4A9EDA"/>
+      <rect x="21" y="28" width="7" height="7" fill="#dbe4ee"/>
+      <rect x="28" y="28" width="14" height="7" fill="#74AA63"/>
+      <rect x="42" y="28" width="14" height="7" fill="#dbe4ee"/>
+      <rect x="0" y="35" width="21" height="7" fill="#dbe4ee"/>
+      <rect x="21" y="35" width="14" height="7" fill="#FFD700"/>
+      <rect x="35" y="35" width="21" height="7" fill="#dbe4ee"/>
+      <rect x="0" y="42" width="7" height="7" fill="#dbe4ee"/>
+      <rect x="7" y="42" width="14" height="7" fill="#C0392B"/>
+      <rect x="21" y="42" width="7" height="7" fill="#dbe4ee"/>
+      <rect x="28" y="42" width="14" height="7" fill="#FFD700"/>
+      <rect x="42" y="42" width="14" height="7" fill="#dbe4ee"/>
+      <rect x="0" y="49" width="56" height="7" fill="#dbe4ee"/>
+    </g>
+    <text x="460" y="208" font-size="14" font-weight="bold" fill="#333" text-anchor="middle">banner.svg</text><text x="460" y="227" font-size="12" fill="#777" text-anchor="middle">CSS animation</text>
+  </g>
+  <g class="anim a3">
+    <line x1="512" y1="156" x2="593" y2="156" stroke="#4A9EDA" stroke-width="3" marker-end="url(#ar)"/>
+  </g>
+  <g class="anim s4">
+    <g transform="translate(617,132)" shape-rendering="crispEdges">
+      <rect x="0" y="0" width="56" height="7" fill="#444444"/>
+      <rect x="0" y="7" width="7" height="7" fill="#444444"/>
+      <rect x="7" y="7" width="7" height="7" fill="#fafbfc"/>
+      <rect x="14" y="7" width="7" height="7" fill="#444444"/>
+      <rect x="21" y="7" width="7" height="7" fill="#fafbfc"/>
+      <rect x="28" y="7" width="7" height="7" fill="#444444"/>
+      <rect x="35" y="7" width="7" height="7" fill="#fafbfc"/>
+      <rect x="42" y="7" width="14" height="7" fill="#444444"/>
+      <rect x="0" y="14" width="7" height="7" fill="#444444"/>
+      <rect x="7" y="14" width="21" height="7" fill="#4A9EDA"/>
+      <rect x="28" y="14" width="21" height="7" fill="#74AA63"/>
+      <rect x="49" y="14" width="7" height="7" fill="#444444"/>
+      <rect x="0" y="21" width="7" height="7" fill="#444444"/>
+      <rect x="7" y="21" width="7" height="7" fill="#4A9EDA"/>
+      <rect x="14" y="21" width="7" height="7" fill="#FFD700"/>
+      <rect x="21" y="21" width="7" height="7" fill="#4A9EDA"/>
+      <rect x="28" y="21" width="14" height="7" fill="#74AA63"/>
+      <rect x="42" y="21" width="7" height="7" fill="#FFD700"/>
+      <rect x="49" y="21" width="7" height="7" fill="#444444"/>
+      <rect x="0" y="28" width="7" height="7" fill="#444444"/>
+      <rect x="7" y="28" width="21" height="7" fill="#4A9EDA"/>
+      <rect x="28" y="28" width="21" height="7" fill="#74AA63"/>
+      <rect x="49" y="28" width="7" height="7" fill="#444444"/>
+      <rect x="0" y="35" width="7" height="7" fill="#444444"/>
+      <rect x="7" y="35" width="7" height="7" fill="#fafbfc"/>
+      <rect x="14" y="35" width="7" height="7" fill="#444444"/>
+      <rect x="21" y="35" width="7" height="7" fill="#fafbfc"/>
+      <rect x="28" y="35" width="7" height="7" fill="#444444"/>
+      <rect x="35" y="35" width="7" height="7" fill="#fafbfc"/>
+      <rect x="42" y="35" width="14" height="7" fill="#444444"/>
+      <rect x="0" y="42" width="56" height="7" fill="#444444"/>
+    </g>
+    <text x="645" y="208" font-size="14" font-weight="bold" fill="#333" text-anchor="middle">banner.gif</text><text x="645" y="227" font-size="12" fill="#777" text-anchor="middle">capture script</text>
+  </g>
+  <g class="anim a4">
+    <line x1="697" y1="156" x2="778" y2="156" stroke="#4A9EDA" stroke-width="3" marker-end="url(#ar)"/>
+  </g>
+  <g class="anim s5">
+    <g transform="translate(802,128)" shape-rendering="crispEdges">
+      <rect x="0" y="0" width="56" height="7" fill="#555555"/>
+      <rect x="0" y="7" width="7" height="7" fill="#555555"/>
+      <rect x="7" y="7" width="7" height="7" fill="#C0392B"/>
+      <rect x="14" y="7" width="7" height="7" fill="#555555"/>
+      <rect x="21" y="7" width="7" height="7" fill="#FFD700"/>
+      <rect x="28" y="7" width="7" height="7" fill="#555555"/>
+      <rect x="35" y="7" width="7" height="7" fill="#74AA63"/>
+      <rect x="42" y="7" width="14" height="7" fill="#555555"/>
+      <rect x="0" y="14" width="56" height="7" fill="#dbe4ee"/>
+      <rect x="0" y="21" width="7" height="7" fill="#dbe4ee"/>
+      <rect x="7" y="21" width="28" height="7" fill="#555555"/>
+      <rect x="35" y="21" width="21" height="7" fill="#dbe4ee"/>
+      <rect x="0" y="28" width="56" height="7" fill="#dbe4ee"/>
+      <rect x="0" y="35" width="7" height="7" fill="#dbe4ee"/>
+      <rect x="7" y="35" width="42" height="7" fill="#4A9EDA"/>
+      <rect x="49" y="35" width="7" height="7" fill="#dbe4ee"/>
+      <rect x="0" y="42" width="7" height="7" fill="#dbe4ee"/>
+      <rect x="7" y="42" width="14" height="7" fill="#4A9EDA"/>
+      <rect x="21" y="42" width="14" height="7" fill="#FFD700"/>
+      <rect x="35" y="42" width="14" height="7" fill="#4A9EDA"/>
+      <rect x="49" y="42" width="7" height="7" fill="#dbe4ee"/>
+      <rect x="0" y="49" width="56" height="7" fill="#dbe4ee"/>
+    </g>
+    <text x="830" y="208" font-size="14" font-weight="bold" fill="#333" text-anchor="middle">README</text><text x="830" y="227" font-size="12" fill="#777" text-anchor="middle">plays on the page</text>
+  </g>
+  <g class="anim spark">
+    <g transform="translate(866,104)" shape-rendering="crispEdges">
+      <rect x="7" y="0" width="7" height="7" fill="#FFD700"/>
+      <rect x="0" y="7" width="21" height="7" fill="#FFD700"/>
+      <rect x="7" y="14" width="7" height="7" fill="#FFD700"/>
+    </g>
+    <g transform="translate(774,118)" shape-rendering="crispEdges">
+      <rect x="7" y="0" width="7" height="7" fill="#FFD700"/>
+      <rect x="0" y="7" width="21" height="7" fill="#FFD700"/>
+      <rect x="7" y="14" width="7" height="7" fill="#FFD700"/>
+    </g>
+  </g>
+  <text x="460" y="266" font-size="12" font-style="italic" fill="#888" text-anchor="middle">every picture is made of rectangles · no image generator</text>
+</svg>
