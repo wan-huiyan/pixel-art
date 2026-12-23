@@ -3,6 +3,9 @@
 //
 //   node capture-gif.cjs input.svg [output.gif] [--fps 8] [--duration SECONDS] [--hold 1.5]
 //
+// --hold is still time after the last animation ends. If every animation loops, nothing ends,
+// so the GIF is one cycle with no hold unless you ask for one.
+//
 // Needs: ffmpeg on PATH, and the puppeteer package (npm install puppeteer, or point
 // NODE_PATH at a node_modules folder that already has it).
 //
@@ -23,7 +26,7 @@ function fail(message) {
 
 function parseArgs(argv) {
   const files = [];
-  const opts = { fps: 8, hold: 1.5, duration: null };
+  const opts = { fps: 8, hold: null, duration: null };
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i].match(/^--(fps|duration|hold)$/);
     if (flag) {
@@ -48,9 +51,9 @@ function parseArgs(argv) {
 function viewBoxSize(svgText) {
   const root = svgText.match(/<svg\b[^>]*>/);
   const box = root && root[0].match(/\bviewBox\s*=\s*["']\s*([^"']+?)\s*["']/);
-  if (!box) fail('the <svg> element has no viewBox');
+  if (!box) throw new Error('the <svg> element has no viewBox');
   const [, , width, height] = box[1].split(/[\s,]+/).map(Number);
-  if (!(width > 0 && height > 0)) fail(`cannot read a width and height from viewBox "${box[1]}"`);
+  if (!(width > 0 && height > 0)) throw new Error(`cannot read a width and height from viewBox "${box[1]}"`);
   return { width: Math.round(width), height: Math.round(height) };
 }
 
@@ -59,32 +62,34 @@ async function captureFrames(opts, framesDir) {
   try {
     puppeteer = require('puppeteer');
   } catch {
-    fail('puppeteer not found. Run "npm install puppeteer" or set NODE_PATH.');
+    throw new Error('puppeteer not found. Run "npm install puppeteer" or set NODE_PATH.');
   }
   const size = viewBoxSize(fs.readFileSync(opts.input, 'utf8'));
-  const browser = await puppeteer.launch({ headless: true });
+  const browser = await puppeteer.launch({ headless: true, timeout: 120000 }); // a first start can be slow
   try {
     const page = await browser.newPage();
     await page.setViewport(size);
     await page.goto(pathToFileURL(opts.input).href, { waitUntil: 'load' });
 
-    const endMs = await page.evaluate(({ width, height }) => {
+    const { endMs, allLoop } = await page.evaluate(({ width, height }) => {
       document.documentElement.setAttribute('width', width);
       document.documentElement.setAttribute('height', height);
       window.animations = document.getAnimations();
       let end = 0;
+      let allLoop = true;
       for (const animation of window.animations) {
         animation.pause();
         const timing = animation.effect.getComputedTiming();
         // A looping animation never ends; count one cycle of it.
         const finite = Number.isFinite(timing.endTime);
+        if (finite) allLoop = false;
         end = Math.max(end, finite ? timing.endTime : timing.delay + timing.duration);
       }
-      return window.animations.length ? end : null;
+      return { endMs: window.animations.length ? end : null, allLoop };
     }, size);
-    if (endMs === null) fail('no CSS animations found (SMIL <animate> is not supported)');
+    if (endMs === null) throw new Error('no CSS animations found (SMIL <animate> is not supported)');
 
-    const seconds = opts.duration ?? endMs / 1000 + opts.hold;
+    const seconds = opts.duration ?? endMs / 1000 + (opts.hold ?? (allLoop ? 0 : 1.5));
     const total = Math.max(1, Math.round(seconds * opts.fps));
     for (let i = 0; i < total; i++) {
       await page.evaluate(async (ms) => {

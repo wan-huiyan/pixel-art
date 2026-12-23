@@ -174,7 +174,7 @@ Use `scripts/capture-gif.cjs` from this skill's folder. It needs `ffmpeg` and th
 node <skill folder>/scripts/capture-gif.cjs docs/flow-animated.svg docs/flow.gif
 ```
 
-Defaults: 8 frames per second, and 1.5 s of still picture after the last animation ends. Change them with `--fps`, `--hold` or `--duration`. Use 4 fps only if every change is a step longer than 0.5 s.
+Defaults: 8 frames per second, and 1.5 s of still picture after the last animation ends (none when every animation loops). Change them with `--fps`, `--hold` or `--duration`. Use 4 fps only if every change is a step longer than 0.5 s.
 
 The frame size comes from the SVG's `viewBox`. The script pauses the animations and sets the clock for each frame, so the GIF keeps the SVG's timing. It handles CSS animations only, not SMIL `<animate>`. It builds one colour palette from all frames and encodes with light dithering, which keeps flat pixel-art colours clean.
 

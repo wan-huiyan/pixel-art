@@ -3,14 +3,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, writeFileSync, existsSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const SCRIPT = resolve(dirname(fileURLToPath(import.meta.url)), "../plugins/pixel-art/scripts/capture-gif.cjs");
 const dir = mkdtempSync(join(tmpdir(), "capture-gif-test-"));
-const run = (args) => spawnSync(process.execPath, [SCRIPT, ...args], { encoding: "utf8" });
+const run = (args, env = {}) => spawnSync(process.execPath, [SCRIPT, ...args],
+  { encoding: "utf8", env: { ...process.env, ...env } });
 
 const svg = (style, cls) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 40">
 <style>${style}</style><rect width="80" height="40" fill="#fff"/>
@@ -38,8 +39,20 @@ test("frames follow the SVG's own timing", () => {
 test("a drawing with no animation is refused", () => {
   const input = join(dir, "still.svg");
   writeFileSync(input, svg("", "none"));
-  const result = run([input, join(dir, "still.gif")]);
+  const temp = join(dir, "temp");
+  mkdirSync(temp);
+  const result = run([input, join(dir, "still.gif")], { TMPDIR: temp });
   assert.equal(result.status, 1);
   assert.match(result.stderr, /no CSS animations/);
   assert.ok(!existsSync(join(dir, "still.gif")));
+  assert.deepEqual(readdirSync(temp).filter((name) => name.startsWith("capture-gif-")), [], "no frames left behind");
+});
+
+test("a drawing that only loops gives exactly one cycle", () => {
+  const input = join(dir, "loop.svg");
+  const output = join(dir, "loop.gif");
+  writeFileSync(input, svg("@keyframes p{50%{opacity:0}} .a{animation:p 1s linear infinite}", "a"));
+  const result = run([input, output, "--fps", "10"]);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /, 10 frames at 10 fps/);
 });
