@@ -1,7 +1,7 @@
 ---
 name: pixel-art
-description: Generate pixel art SVG illustrations for READMEs, docs, or slides. Use when user says "画像素图", "pixel art", "make an SVG illustration", "README hero image", or wants a cute visual.
-argument-hint: [description of what to draw]
+description: Generate pixel art SVG illustrations for READMEs, docs, or slides. Use when user says "画像素图", "pixel art", "make an SVG illustration", "README hero image", "animated README banner", "make a GIF for my README", or wants a cute visual.
+argument-hint: "[description of what to draw]"
 allowed-tools: Write, Edit, Read, Bash(open *)
 ---
 
@@ -141,9 +141,13 @@ Row 7 (legs):         2+2 pixels — with gap in middle
 
 ## Animating a pixel-art SVG for a README
 
-GitHub renders SVG inside README via `<img>` tags, which means **CSS-animated SVG and SMIL do NOT play in the rendered README** — they appear frozen on the first frame. The working pattern is to author the animation in CSS-animated SVG, then render it to a GIF that GitHub *will* play in the README.
+GitHub plays CSS animation inside an SVG that a README shows with `![](file.svg)`. So an animated SVG is often enough.
 
-**Reference implementation**: [`wan-huiyan/agent-review-panel` on the `feat/pixel-art-banner` branch](https://github.com/wan-huiyan/agent-review-panel/tree/feat/pixel-art-banner/docs) — `pixel-flow-animated.svg` + `capture-gif.cjs` + the resulting `pixel-flow.gif`.
+Make a GIF as well when:
+- the picture has to be reused somewhere that does not take SVG, or
+- the text must look the same for everyone (an SVG uses the reader's fonts, a GIF is fixed pixels).
+
+Working examples: [`banner.svg` and `banner.gif`](https://github.com/wan-huiyan/pixel-art/tree/main/docs) in this skill's repository.
 
 ### Authoring the animation (CSS-only, opacity-based)
 
@@ -162,64 +166,43 @@ Use **opacity-only keyframes** (`fadeIn`, `pulse`) to avoid SVG-transform confli
 
 The `forwards` fill keeps each element visible after fade-in, so the final frame is the complete scene. Use opacity, not `transform: scale()` or `translate()` — transforms compose with the SVG group's own positioning and produce surprises.
 
-### Rendering to GIF (puppeteer + ffmpeg, two-pass)
+### Rendering to GIF
 
-```javascript
-// docs/capture-gif.cjs — must be .cjs for ESM projects
-const puppeteer = require('puppeteer');
-const { execSync } = require('child_process');
-
-const FPS = 8;          // 8fps for fade-in animations; 4fps only if you have step-only transitions (>0.5s each)
-const DURATION = 11;    // seconds — match your longest animation-delay + ~1.5s hold
-const TOTAL_FRAMES = FPS * DURATION;
-const INTERVAL_MS = 1000 / FPS;
-
-// 1. Serve the SVG locally (file:// URLs don't reliably trigger CSS animation in headless Chrome)
-//    `python3 -m http.server 3847` in the docs/ folder
-// 2. Launch puppeteer headless, screenshot every INTERVAL_MS
-const browser = await puppeteer.launch({ headless: 'new' });
-const page = await browser.newPage();
-await page.setViewport({ width: 920, height: 420 });    // MUST match SVG viewBox exactly — otherwise white margins
-await page.goto('http://localhost:3847/your-animated.svg', { waitUntil: 'networkidle0' });
-await new Promise(r => setTimeout(r, 200));             // settle paint before t=0
-for (let i = 0; i < TOTAL_FRAMES; i++) {
-  await page.screenshot({ path: `frame${String(i).padStart(4,'0')}.png` });
-  if (i < TOTAL_FRAMES - 1) await new Promise(r => setTimeout(r, INTERVAL_MS));
-}
-
-// 3. Two-pass ffmpeg: palette generation, then encode with bayer dithering
-execSync(`ffmpeg -y -framerate ${FPS} -i "frame%04d.png" \
-  -vf "palettegen=max_colors=128:stats_mode=full" palette.png`);
-execSync(`ffmpeg -y -framerate ${FPS} -i "frame%04d.png" -i palette.png \
-  -lavfi "paletteuse=dither=bayer:bayer_scale=5" output.gif`);
-```
-
-The two-pass `palettegen` + `paletteuse=dither=bayer` keeps the GIF small while preserving the flat colours pixel art needs. Single-pass `ffmpeg` produces ugly banding.
-
-**Real-world size:** an 11s × 8fps × 920×420 pixel-art scene rendered to **~70 KB**. Pixel art's flat palette compresses spectacularly well; even at 8fps with smooth fades, GIF size rarely exceeds 200 KB. Don't reach for WebM or APNG unless you've measured GIF and it's actually too big.
-
-### Reusing puppeteer from another project (avoid 150 MB re-install)
-
-If you already have puppeteer installed in another local project (e.g. `~/Documents/some-other-project/node_modules/puppeteer`), reuse it instead of running `npm install` again — puppeteer ships with a Chromium binary download that's slow and large.
-
-**Gotcha:** node's CJS module resolution looks at the *script file's* directory's `node_modules`, **not** `process.cwd()`. So `cd ~/some-other-project && node /path/to/script.cjs` will still throw `Cannot find module 'puppeteer'`. Override with `NODE_PATH`:
+Use `scripts/capture-gif.cjs` from this skill's folder. It needs `ffmpeg` and the `puppeteer` package.
 
 ```bash
-NODE_PATH=~/Documents/some-other-project/node_modules \
-  node ~/your-skill-repo/docs/capture-gif.cjs
+node <skill folder>/scripts/capture-gif.cjs docs/flow-animated.svg docs/flow.gif
+```
+
+Defaults: 8 frames per second, and 1.5 s of still picture after the last animation ends. Change them with `--fps`, `--hold` or `--duration`. Use 4 fps only if every change is a step longer than 0.5 s.
+
+The frame size comes from the SVG's `viewBox`. The script pauses the animations and sets the clock for each frame, so the GIF keeps the SVG's timing. It handles CSS animations only, not SMIL `<animate>`. It builds one colour palette from all frames and encodes with light dithering, which keeps flat pixel-art colours clean.
+
+After rendering, open the GIF and look at it.
+
+**Size:** the example banner (920×290, 50 frames at 8 fps) is 46 KB.
+
+### Reusing puppeteer from another project (avoid a second large download)
+
+If you already have puppeteer installed in another local project (e.g. `~/some-other-project/node_modules/puppeteer`), reuse it instead of running `npm install` again — puppeteer ships with a Chromium binary download that's slow and large.
+
+**Gotcha:** node's CJS module resolution looks at the *script file's* directory's `node_modules`, **not** `process.cwd()`. So `cd ~/some-other-project && node /path/to/capture-gif.cjs` will still throw `Cannot find module 'puppeteer'`. Override with `NODE_PATH`:
+
+```bash
+NODE_PATH=~/some-other-project/node_modules \
+  node <skill folder>/scripts/capture-gif.cjs input.svg output.gif
 ```
 
 This tells node to also search that directory for required modules. Works for any cross-project dependency reuse, not just puppeteer.
 
-### Embedding in README (cache-busted, clickable)
+### Embedding in README
 
 ```markdown
-[![Skill flow — animated](https://raw.githubusercontent.com/OWNER/REPO/main/docs/flow.gif?v=3)](https://raw.githubusercontent.com/OWNER/REPO/main/docs/flow-animated.svg?v=3)
+[![Skill flow, animated](docs/flow.gif?v=1)](docs/flow-animated.svg)
 ```
 
-- **`raw.githubusercontent.com` URL** — required because relative paths and image-proxy URLs serve SVG with a Content-Type that prevents inline rendering of SMIL/CSS animation. The raw URL serves the GIF correctly.
-- **`?v=N` cache-buster** — increment when the asset changes; GitHub's edge cache otherwise serves the old version for 5+ minutes.
-- **Linked to the live SVG** — clicking the GIF opens the animated SVG in a new tab, where browsers *do* play CSS animation. So the README shows the GIF (animated), and curious users get the higher-fidelity SVG on click.
+- Relative paths work. The GIF shows in the README and a click opens the SVG.
+- `?v=N` is a cache buster. Raise it when you replace the file, or GitHub may show the old one for a few minutes.
 
 ### When to skip animation
-Static pixel-art works fine and renders crisply at any zoom level. Reach for the GIF pipeline only when the scene benefits from temporal storytelling (multi-step pipelines, before/after, panel-by-panel reveal). For a single-frame "this is the architecture" diagram, ship the static SVG.
+Static pixel-art works fine and renders crisply at any zoom level. Reach for animation only when the scene benefits from temporal storytelling (multi-step pipelines, before/after, panel-by-panel reveal). For a single-frame "this is the architecture" diagram, ship the static SVG.
