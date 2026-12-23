@@ -4,7 +4,7 @@ Ask Claude for a pixel art banner. It draws an SVG from small rectangles, animat
 
 [![A pixel art banner that builds up step by step: a person asks for a banner, Claude draws it as banner.svg, the capture script makes banner.gif, and the GIF goes into a README](docs/banner.gif)](docs/banner.svg)
 
-This banner was made with the skill. Source: [`docs/banner.svg`](docs/banner.svg). Result: [`docs/banner.gif`](docs/banner.gif), 920×290, 50 frames at 8 fps, 46 KB. Rebuild it from a clone of this repo:
+This banner was drawn to the skill's rules and captured with its script. Source: [`docs/banner.svg`](docs/banner.svg). Result: [`docs/banner.gif`](docs/banner.gif), 920×290, 50 frames at 8 fps, 46 KB. Rebuild it from a clone of this repo:
 
 ```bash
 node plugins/pixel-art/scripts/capture-gif.cjs docs/banner.svg docs/banner.gif
@@ -16,6 +16,13 @@ node plugins/pixel-art/scripts/capture-gif.cjs docs/banner.svg docs/banner.gif
 [![license](https://img.shields.io/github/license/wan-huiyan/pixel-art)](LICENSE)
 [![last commit](https://img.shields.io/github/last-commit/wan-huiyan/pixel-art)](https://github.com/wan-huiyan/pixel-art/commits)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-orange)](https://claude.com/claude-code)
+
+## Use it for
+
+- **README hero images**: characters talking, a pipeline in steps, before and after
+- **Slides**: an illustrated callout, a mascot intro, a process diagram
+- **Social and blog posts**: a small picture in your project's colour
+- **Animated banners**: when a still picture is not enough
 
 ## Install
 
@@ -89,6 +96,21 @@ curl -s https://raw.githubusercontent.com/wanshuiyin/Auto-claude-code-research-i
 - Scene layouts: two characters talking, one character with a label, a group
 - Speech bubbles with tails, and arrows that point the right way
 - A list of layout traps to check before you call it done
+
+## When to animate
+
+| You want | Use |
+|---|---|
+| One picture of how something fits together | A still SVG: sharp at any size and lighter than a GIF |
+| Steps that appear one by one, before and after, characters arriving | An animated SVG, or a GIF made from it |
+| Heavy motion or particle effects | Something else. This skill aims at calm, readable pixel art |
+
+## Design decisions
+
+- **Fades, not moves.** The drawings already use SVG transforms to place each group. Animating a transform on the same group gives surprising results; opacity does not touch position.
+- **A 7px grid.** It comes from the original skill. It leaves room for a face while characters stay small.
+- **GIF for reuse.** It is an ordinary image file, so it goes where images go.
+- **One palette for all frames.** The script builds the colour palette from the whole animation before encoding, so colours do not shift between frames.
 
 ## Limits
 
